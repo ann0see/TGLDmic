@@ -83,6 +83,7 @@ const char *TGLDmic::platformName() const {
     switch (platformFamily) {
         case kPlatformCometLake: return "Comet Lake / Cannon Lake (cAVS 1.8)";
         case kPlatformTigerLake: return "Tiger Lake (cAVS 2.5)";
+        case kPlatformAlderLake: return "Alder Lake / Raptor Lake (cAVS 2.5)";
         default: return "Unknown";
     }
 }
@@ -111,10 +112,16 @@ IOService *TGLDmic::probe(IOService *provider, SInt32 *score) {
             platformFamily = kPlatformCometLake;
             break;
 
-        // Tiger Lake family (cAVS 2.5)
+        // Tiger Lake family (cAVS 2.5, sof-tgl.ri)
         case 0xA0C8: // Tiger Lake-LP (11th-gen Core, UP3/UP4)
         case 0x43C8: // Tiger Lake-H
             platformFamily = kPlatformTigerLake;
+            break;
+
+        // Alder Lake / Raptor Lake family (cAVS 2.5, sof-adl.ri)
+        case 0x51C8: // Alder Lake-P; also the usual AppleALC device-id spoof for 0x51CA
+        case 0x51CA: // Raptor Lake-P (ThinkPad L13 Yoga Gen 4)
+            platformFamily = kPlatformAlderLake;
             break;
 
         // Spoofed IDs (e.g. OpenCore spoof for AppleALC)
